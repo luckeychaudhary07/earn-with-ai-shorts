@@ -1,0 +1,82 @@
+{
+ "title": "The War Started By A Pig",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.3,
+ "outro": 1.2,
+ "gap": 0.15,
+ "music": "bounce",
+ "sources": [
+  "National Park Service, San Juan Island NHP, 'The Pig War' (June 15, 1859: American Lyman Cutlar shot a Hudson's Bay Company pig rooting in his garden; Pickett's company landed July 27; the only casualty was a pig)",
+  "NPS, 'Lyman Cutlar Homestead' (the pig was in his potato patch; British officials threatened to arrest him unless he paid $100)",
+  "Wikipedia, 'Pig War (1859)' (Cutlar offered $10, owner Charles Griffin wanted $100; by August 10, 1859, 461 Americans with 14 cannons faced five British warships with 70 guns and 2,140 men; joint military occupation until the 1872 arbitration by German Kaiser Wilhelm I)",
+  "HistoryLink.org Essay 5037 (Britain sent three warships under Capt. Geoffrey Hornby; the pig was the only casualty)"
+ ],
+ "lines": [
+  {
+   "text": "In eighteen fifty-nine, America and Britain almost went to war",
+   "caps": "In 1859, | America | and Britain | almost | went to | war"
+  },
+  {
+   "text": "over one hungry pig."
+  },
+  {
+   "text": "See, both countries claimed the same island,"
+  },
+  {
+   "text": "and an American farmer named Lyman Cutlar"
+  },
+  {
+   "text": "caught a British pig eating his potatoes."
+  },
+  {
+   "text": "So he shot it.",
+   "gap": 0.3
+  },
+  {
+   "text": "He offered ten dollars to say sorry,",
+   "caps": "He offered | $10 | to say | sorry,"
+  },
+  {
+   "text": "but the pig's owner wanted a hundred."
+  },
+  {
+   "text": "The British threatened to arrest him,"
+  },
+  {
+   "text": "the Americans sent in soldiers,"
+  },
+  {
+   "text": "and Britain answered with warships."
+  },
+  {
+   "text": "Soon, five warships were facing four hundred soldiers,",
+   "caps": "Soon, | five | warships | were facing | 400 | soldiers,"
+  },
+  {
+   "text": "all because of a pig.",
+   "gap": 0.25
+  },
+  {
+   "text": "Nobody actually wanted to fight,"
+  },
+  {
+   "text": "so both armies just camped there",
+   "break": false
+  },
+  {
+   "text": "for twelve years.",
+   "caps": "for | 12 | years."
+  },
+  {
+   "text": "Then a German emperor settled it,"
+  },
+  {
+   "text": "and the only casualty of the whole war"
+  },
+  {
+   "text": "was the pig.",
+   "gap": 0.3
+  }
+ ]
+}
