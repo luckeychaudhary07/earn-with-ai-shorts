@@ -1,0 +1,1 @@
+# earn-with-ai-shorts
