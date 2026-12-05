@@ -1,6 +1,6 @@
 """Funny background music for the daily short, made here with numpy (no files, no licences, $0).
 
-  ~/fs-skill/scripts/py kit/htoon/tools/music.py <narration.wav> <out_music.wav> [--seed N] [--level -37]
+  ~/fs-skill/scripts/py kit/htoon/tools/music.py <narration.wav> <out_music.wav> [--seed N] [--level -41]
 
 A light "sneaky comedy" pizzicato track (the classic funny-shorts sound): plucked string bass walking root-fifth with a
 chromatic pickup, soft plucked off-beat chords, a playful plucked melody with rests, a faint glockenspiel sparkle on
@@ -14,7 +14,7 @@ from scipy import signal
 from scipy.io import wavfile
 
 SR = 48000
-ap = argparse.ArgumentParser(); ap.add_argument('voice'); ap.add_argument('out'); ap.add_argument('--seed', type=int, default=7); ap.add_argument('--level', type=float, default=-37.0)
+ap = argparse.ArgumentParser(); ap.add_argument('voice'); ap.add_argument('out'); ap.add_argument('--seed', type=int, default=7); ap.add_argument('--level', type=float, default=-41.0)
 a = ap.parse_args()
 rng = np.random.default_rng(a.seed)
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.voice, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout

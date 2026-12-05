@@ -21,7 +21,7 @@ Reference video: `samples/eiffel-funny-2.5d.mp4`. Reference story block: `exampl
 - `tools/prefix_words.py` — word timings without Whisper (run after the faceless-shorts `voice.py`).
 - `tools/music.py` — the funny background music (soft Karplus-Strong pizzicato 'sneaky comedy' track: walking string
   bass, off-beat plucks, playful melody with rests, faint glockenspiel, soft brush; swing; ducked under the voice at
-  about -36 LUFS, ~13 dB under the narration). `--seed` = day number so each video differs a little. Do NOT use synth
+  about -40 LUFS, ~17 dB under the narration; owner asked for it quieter). `--seed` = day number so each video differs a little. Do NOT use synth
   beeps / kicks / hats for music, and keep it this quiet (owner: funny, but not over the top).
 
 ## Daily workflow
