@@ -25,7 +25,7 @@
 //   arrowFx(c, x1, y1, x2, y2, p, col)        self-drawing curved arrow   thought(c, x, y, p, fn)  bubble with a drawing
 //   irisOut(c, p, x, y)                       cartoon iris close           dust(c, t, t0, x, y)   running dust puffs
 //   flashFx(c, t, t0, d, a)                   short white flash (keep a <= 0.45)
-// Sound: comedyBed(k, t0, t1, g) = a bouncy major-key bed (padBed with kick/hats/snare).
+// Sound: background music is NOT made in the page; use tools/music.py (mixed by render.mjs). The page score = effects only.
 // =====================================================================================================
 const DAY = { skyTop: '#4fb0ff', skyBot: '#d4f1ff', hill1: '#8fd16f', hill2: '#6dbb55', grass: '#6cc04a', grassDk: '#4e9a3c', path: '#ecd29c', pathDk: '#d6b77a',
   sun: '#ffe066', cloud: '#ffffff', iron: '#8b6b52', rust: '#c8612a', red: '#e8475f', yellow: '#ffd23f', green: '#5fc08a', blue: '#3e7fd8' };
@@ -180,6 +180,5 @@ function thought(c, x, y, p, fn) {
 function irisOut(c, p, x = W / 2, y = 560) { if (p <= 0) return; const r = (1 - ez.out3(Math.min(1, p))) * 900; c.save(); c.fillStyle = '#0e0c14'; c.beginPath(); c.rect(0, 0, W, H); c.arc(x, y, Math.max(0, r), 0, TAU, true); c.fill('evenodd'); c.restore(); }
 function dust(c, t, t0, x, y) { for (let i = 0; i < 6; i++) { const u = clamp((t - t0 - i * 0.07) / 0.5); if (u <= 0 || u >= 1) continue; c.save(); c.globalAlpha *= 0.7 * (1 - u); c.beginPath(); c.arc(x - i * 26 - u * 30, y - u * 30, 14 + u * 30, 0, TAU); inked(c, '#f0dcb4', 2.5); c.restore(); } }
 function flashFx(c, t, t0, d = 0.16, a = 0.4) { const u = (t - t0) / d; if (u < 0 || u > 1) return; c.save(); c.fillStyle = `rgba(255,255,255,${a * (1 - u)})`; c.fillRect(0, 0, W, H); c.restore(); }
-// a bouncy comedy bed: bright major chords, kick, hats, snare (bus 'music', ducked under the voice)
-function comedyBed(k, t0, t1, g = 1) { padBed(k, t0, t1, { bpm: 118, gain: 0.9 * g, wave: 'triangle', cut: 2200, chords: [['C4', 'E4', 'G4'], ['A3', 'C4', 'E4'], ['F3', 'A3', 'C4'], ['G3', 'B3', 'D4']], hats: [t0, t1], kick: [t0, t1], snare: [t0, t1] });
-  for (let tb = t0, i = 0; tb < t1 - 0.3; tb += 60 / 118, i++) if (i % 2 === 0) SND.pluck(k, tb + 0.25, ['E5', 'G5', 'C6', 'G5', 'A5', 'G5', 'E5', 'D5'][(i / 2) % 8], 0.2, 0.55 * g); }
+// comedyBed: RETIRED (the owner disliked its 'tun tun' plucks). Music now comes from tools/music.py (separate track).
+function comedyBed() {}

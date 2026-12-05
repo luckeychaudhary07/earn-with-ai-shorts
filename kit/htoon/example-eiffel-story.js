@@ -201,10 +201,10 @@ function explainer(ctx, t) {
 }
 
 // =================================== SOUND SCORE ===================================
-// Light and bouncy: a comedy bed under the voice, a whoosh on cuts, small pops/dings on the beats, stamps on stamps.
+// Effects only (the funny background music is a separate track from tools/music.py, mixed by render.mjs):
+// a whoosh on whip cuts, small pops/dings on the beats, stamps on stamps, a happy chord at the end.
 function scoreSound(k) {
   k = gainKit(k, 1.5);
-  comedyBed(k, 0, TL.D - 0.6, 1);
   SHOTS.slice(1).forEach((s) => { if (s.cut.type === 'whip') k.play('whoosh', s.t0 - 0.05, { gain: 0.35, soft: true }); });
   [K.sold, K.gov, K.tower7, K.again].forEach((t) => k.play('stamp', t, { gain: 0.9 }));
   [K.con, K.scrap, K.victor, K.andre, K.back, K.police].forEach((t) => k.play('pop', t, { gain: 0.5, soft: true }));
@@ -212,8 +212,7 @@ function scoreSound(k) {
   [K.dealers, K.dealers + 0.08, K.dealers + 0.16].forEach((t) => SND.bloop(k, t, 0, 0.8, 700));
   [K.selling, K.scrap2, K.fooled].forEach((t) => SND.bloop(k, t, 0, 1, 420));
   k.play('sparkle', K.eiffel, { gain: 0.5 }); k.play('sparkle', K.hotel, { gain: 0.5 }); k.play('sparkle', K.back, { gain: 0.4 });
-  SND.thud(k, K.tons, 1.2); for (let i = 0; i < 3; i++) SND.tap(k, K.printed + i * 0.22, 0, 1, 300);
-  for (let t = 29.9; t < 30.5; t += 0.18) SND.tap(k, t, 0, 0.6, 900);
+  SND.thud(k, K.tons, 1.2); for (let i = 0; i < 3; i++) k.play('stamp', K.printed + i * 0.22, { gain: 0.35, soft: true });
   k.play('riser', K.skipped - 0.1, { dur: 0.5, gain: 0.2 }); k.play('glitch', K.embarrassed, { gain: 0.15, soft: true });
   SND.paper(k, K.rusting, 0, 0.9); SND.paper(k, K.letters, 0.3, 0.8);
   SND.chord(k, K.again + 0.1, ['C4', 'E4', 'G4', 'C5'], 1.2, 2.2);

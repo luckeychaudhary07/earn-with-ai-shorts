@@ -1,10 +1,10 @@
 // Render a Funny Day / Horror Toon 2.5D page to MP4 (frames 720x1280 -> 1080x1920), plus the effects WAV.
 //   node render.mjs sheet <page.html> <out.jpg> "t1,t2,..."     contact sheet of frames (for QA)
-//   node render.mjs video <page.html> <out.mp4> <voice.wav> [fps=30]   full render + mix (voice + fx at 0.7, loudnorm -14)
+//   node render.mjs video <page.html> <out.mp4> <voice.wav> [fps=30] [music.wav]   full render + mix (voice + fx x0.7 + music from tools/music.py, loudnorm -14)
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import { spawn, spawnSync } from 'child_process';
 import fs from 'fs'; import path from 'path'; import os from 'os';
-const [mode, page, out, arg4, arg5] = process.argv.slice(2);
+const [mode, page, out, arg4, arg5, arg6] = process.argv.slice(2);
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--disable-web-security', '--autoplay-policy=no-user-gesture-required'] });
 const p = await browser.newPage({ viewport: { width: 760, height: 1400 } });
 const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -33,7 +33,7 @@ if (mode === 'sheet') {
     let s = ''; const u8 = new Uint8Array(i16.buffer); for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); });
   const pcm = Buffer.from(b64, 'base64'), hdr = Buffer.alloc(44); hdr.write('RIFF', 0); hdr.writeUInt32LE(36 + pcm.length, 4); hdr.write('WAVE', 8); hdr.write('fmt ', 12); hdr.writeUInt32LE(16, 16); hdr.writeUInt16LE(1, 20); hdr.writeUInt16LE(2, 22); hdr.writeUInt32LE(48000, 24); hdr.writeUInt32LE(48000 * 4, 28); hdr.writeUInt16LE(4, 32); hdr.writeUInt16LE(16, 34); hdr.write('data', 36); hdr.writeUInt32LE(pcm.length, 40);
   fs.writeFileSync(fxwav, Buffer.concat([hdr, pcm]));
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', arg4, '-i', fxwav, '-filter_complex', '[1:a]aresample=48000,aformat=channel_layouts=stereo[vo];[2:a]volume=0.7[fx];[vo][fx]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]);
+  const mus = arg6 && fs.existsSync(arg6); const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', arg4, '-i', fxwav, ...(mus ? ['-i', arg6] : []), '-filter_complex', '[1:a]aresample=48000,aformat=channel_layouts=stereo[vo];[2:a]volume=0.7[fx];' + (mus ? '[3:a]aresample=48000,aformat=channel_layouts=stereo[mu];[vo][fx][mu]amix=inputs=3' : '[vo][fx]amix=inputs=2') + ':normalize=0:duration=first,loudnorm=I=-14:TP=-1.5[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]);
   if (r.status) console.log(String(r.stderr)); else { fs.rmSync(silent); console.log(out, n, 'frames', ((Date.now() - t0) / 1000).toFixed(0) + 's'); }
 }
 if (errs.length) console.log('PAGE ERRORS:\n' + errs.join('\n'));
