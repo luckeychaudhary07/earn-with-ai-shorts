@@ -1,0 +1,70 @@
+{
+ "title": "The Man Who Sold The Eiffel Tower",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.3,
+ "outro": 1.2,
+ "gap": 0.15,
+ "music": "bounce",
+ "sources": [
+  "Smithsonian Magazine, 'The Smoothest Con Man That Ever Lived' (1925: Victor Lustig posed as Deputy Director of the Ministry of Posts and Telegraphs, wrote to scrap dealers on fake stationery, met them at the Hotel de Crillon, said the rusting tower cost too much to repair and would be sold for its ~7,000 tons of metal; Andre Poisson paid, including a bribe; Poisson was too embarrassed to report it; Lustig returned to try again and fled when police were alerted)",
+  "Tour Eiffel official site, 'Who sold the Eiffel Tower?' (Lustig posed as a high-ranking civil servant, sent bogus official letters, sold the tower for scrap to dealer Andre Poisson, citing expensive maintenance; Poisson was so embarrassed he did not press charges; Lustig tried to sell the tower again)",
+  "Wikipedia, 'Victor Lustig' (cross-check of the 1925 con and the second attempt)"
+ ],
+ "lines": [
+  {
+   "text": "In nineteen twenty-five, a con man sold the Eiffel Tower",
+   "caps": "In 1925, | a con man | sold | the Eiffel | Tower"
+  },
+  {
+   "text": "to a scrap metal dealer.",
+   "gap": 0.25
+  },
+  {
+   "text": "See, Victor Lustig read that the tower was rusting"
+  },
+  {
+   "text": "and cost Paris a fortune to fix."
+  },
+  {
+   "text": "So he printed fake government letters,"
+  },
+  {
+   "text": "invited scrap dealers to a fancy hotel,"
+  },
+  {
+   "text": "and told them a secret:"
+  },
+  {
+   "text": "Paris was selling the tower, all seven thousand tons of it, for scrap!",
+   "caps": "Paris | was selling | the tower, | all | 7,000 | tons | of it, | for | scrap!",
+   "gap": 0.25
+  },
+  {
+   "text": "One dealer, André Poisson, wanted the tower so badly"
+  },
+  {
+   "text": "he even paid Lustig a bribe on top."
+  },
+  {
+   "text": "Lustig grabbed the cash"
+  },
+  {
+   "text": "and quietly skipped town.",
+   "gap": 0.3
+  },
+  {
+   "text": "But Poisson was so embarrassed about being fooled"
+  },
+  {
+   "text": "he never told the police."
+  },
+  {
+   "text": "So Lustig came back,"
+  },
+  {
+   "text": "and tried to sell the Eiffel Tower all over again.",
+   "gap": 0.3
+  }
+ ]
+}
