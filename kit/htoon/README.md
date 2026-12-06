@@ -12,6 +12,9 @@ Reference video: `samples/eiffel-funny-2.5d.mp4`. Reference story block: `exampl
   shopArt, towerArt, streetLamp, cafeTableArt, deskArt, paperStack, moneyStack, letterArt, newspaperArt, wallpaperRoom,
   chandelierArt, hatArt` (toon option `hat: top|bowler|cap|kepi|beret|straw`, `hatCol`, `band`) and FX `burst, stampFx,
   speedLines, sparkles, coinsFx, confettiFx, iconPop, nameCard, counterPill, arrowFx, thought, irisOut, dust, flashFx`,
+  MOON HOAX pack (2026-12-06): `moonSky, starsArt, moonArt, lunarGround, telescopeArt, unicornArt, beaverArt, batWings`
+  (+ toon hat `batears`), `acaciaArt, savannaGround, chatBubble, scopeMask, brickRow`; `newspaperArt` takes a `mast` name.
+  Finished stories live in `stories/`.
   (`comedyBed` is retired: the owner disliked its 'tun tun' plucks). Add new reusable sets/props/FX for each new story HERE (same ink drawing language) and commit.
 - `build.py` — assembles `template.html + funny-kit.js + <story>.js` into one page (adds the hat hook to toon(), embeds the
   voiceover with `--vo`).
